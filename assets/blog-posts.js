@@ -13,8 +13,9 @@ window.BLOG_KINDS = {
 window.SRIJA_NOW = [
   { id: "working", emoji: "🔬", label: "Currently working on", items: ["Why models learn to fool their LLM judges during RL"] },
   { id: "reading", emoji: "📖", label: "Currently reading", items: [
+    "<em>Jaya</em>, Devdutt Pattanaik",
     "<em>Foundation</em> series, Isaac Asimov",
-    '<a href="https://situational-awareness.ai/" target="_blank" rel="noopener"><em>Situational Awareness</em></a>, Leopold Aschenbrenner'
+    "<em>An Illustrated Theory of Numbers</em>, Martin H. Weissman"
   ] },
   { id: "listening", emoji: "🎧", label: "Currently listening to", items: ['<a href="https://music.youtube.com/watch?v=-UGbOqadHb0" target="_blank" rel="noopener"><em>Ladies and Gentlemen We Are Floating in Space</em></a>, Spiritualized'] }
 ];

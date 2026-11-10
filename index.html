@@ -1969,7 +1969,8 @@ function renderQuestions() {
 // Current things come from the same data as the sidebar and interest cards.
 function nowText(id) {
   const item = (window.SRIJA_NOW || []).find((n) => n.id === id);
-  return item ? item.items.map((line) => line.replace(/<[^>]+>/g, '')).join(' and ') : '';
+  const lines = item ? item.items.map((line) => line.replace(/<[^>]+>/g, '')) : [];
+  return lines.length > 2 ? lines.slice(0, -1).join('; ') + '; and ' + lines[lines.length - 1] : lines.join(' and ');
 }
 function likesText() {
   const items = (DATA.interests.find((i) => i.items) || { items: [] }).items;
