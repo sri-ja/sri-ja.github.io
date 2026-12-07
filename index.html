@@ -1379,9 +1379,9 @@
 <!-- ==================== Jupyter chrome ==================== -->
 <div class="menubar">
   <div class="app"><div class="logo"></div> SrijaLabs</div>
+  <a class="menu" href="https://twitter.com/srijatwt" target="_blank" rel="noopener">Twitter</a>
   <a class="menu" href="blog.html">Blog</a>
   <a class="menu" href="https://srijamukh.substack.com" target="_blank" rel="noopener">Substack</a>
-  <a class="menu" href="https://twitter.com/srijatwt" target="_blank" rel="noopener">Twitter</a>
   <a class="menu" href="https://www.linkedin.com/in/ajirs" target="_blank" rel="noopener">LinkedIn</a>
   <a class="menu" href="https://github.com/sri-ja" target="_blank" rel="noopener">GitHub</a>
   <a class="menu" href="mailto:srijamukherjee113@gmail.com">Email</a>
@@ -1425,11 +1425,11 @@
       <div class="name">Srija Mukhopadhyay</div>
       <div class="role"><a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic</a>/<a href="https://www.matsprogram.org/" target="_blank" rel="noopener">MATS</a> Safety Fellow</div>
       <div class="links">
+        <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">twitter</a>
         <a href="blog.html">blog</a>
         <a href="https://srijamukh.substack.com" target="_blank" rel="noopener">substack</a>
         <a href="mailto:srijamukherjee113@gmail.com">email</a>
         <a href="https://github.com/sri-ja" target="_blank" rel="noopener">github</a>
-        <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">twitter</a>
         <a href="https://www.linkedin.com/in/ajirs" target="_blank" rel="noopener">linkedin</a>
         <a href="https://scholar.google.com/citations?user=lcyAeBcAAAAJ" target="_blank" rel="noopener">scholar</a>
         <a href="assets/Srija_Mukhopadhyay_CV.pdf" target="_blank" rel="noopener">cv</a>
@@ -1889,10 +1889,10 @@ function renderContact() {
   wrap.innerHTML = `
     <div style="font-weight:600; margin-bottom:4px;">Srija Mukhopadhyay</div>
     <div style="color:var(--muted); font-size:12.5px; margin-bottom:8px;">Anthropic Fellows / MATS · Berkeley, CA</div>
+    <div>🐦 <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">@srijatwt</a></div>
     <div>📧 <a href="mailto:srijamukherjee113@gmail.com">srijamukherjee113@gmail.com</a></div>
     <div>🐙 <a href="https://github.com/sri-ja" target="_blank" rel="noopener">github.com/sri-ja</a></div>
     <div>🎓 <a href="https://scholar.google.com/citations?user=lcyAeBcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
-    <div>🐦 <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">@srijatwt</a></div>
     <div>💼 <a href="https://www.linkedin.com/in/ajirs" target="_blank" rel="noopener">linkedin.com/in/ajirs</a></div>
     <div>✍️ <a href="https://srijamukh.substack.com" target="_blank" rel="noopener">srijamukh.substack.com</a></div>
   `;
@@ -1964,7 +1964,7 @@ function renderQuestions() {
   • "show me everything"
 
 <span style="color:var(--muted)">If you want something more specific or personal, ask me yourself:</span>
-  <a href="mailto:srijamukherjee113@gmail.com">email</a> · <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">twitter</a>`;
+  <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">twitter</a> · <a href="mailto:srijamukherjee113@gmail.com">email</a>`;
   return wrap;
 }
 
@@ -2100,12 +2100,12 @@ function agentAnswer(prompt) {
     if (r.prompts.some((candidate) => normalizeAgentPrompt(candidate) === p)) return r;
   }
   return {
-    text: "I don't have an answer for that in the notebook yet. Feel free to ask me over email or Twitter DMs.",
+    text: "I don't have an answer for that in the notebook yet. Feel free to ask me over Twitter DMs or email.",
     tools: ["srija.questions()", "srija.contact()"],
     suggestions: ["who are you?", "are you looking for a job?", "how can i contact you?"],
     links: [
-      { href: "mailto:srijamukherjee113@gmail.com", label: "email" },
-      { href: "https://twitter.com/srijatwt", label: "twitter", external: true }
+      { href: "https://twitter.com/srijatwt", label: "twitter", external: true },
+      { href: "mailto:srijamukherjee113@gmail.com", label: "email" }
     ]
   };
 }
@@ -2389,16 +2389,15 @@ function buildInitial() {
         <div class="meta">
           <div class="aff"><strong>Current interests</strong>: broadly AI safety and alignment, especially reward hacking, scalable oversight, evals and benchmarks, generalization, and understanding AI behavior.</div>
           <div class="links-inline"><strong>Quick links</strong>:
+            <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">twitter</a><span class="sep">·</span>
             <a href="blog.html">blog</a><span class="sep">·</span>
             <a href="https://srijamukh.substack.com" target="_blank" rel="noopener">substack</a><span class="sep">·</span>
-            <a href="https://twitter.com/srijatwt" target="_blank" rel="noopener">twitter</a><span class="sep">·</span>
             <a href="mailto:srijamukherjee113@gmail.com">email</a><span class="sep">·</span>
             <a href="https://scholar.google.com/citations?user=lcyAeBcAAAAJ" target="_blank" rel="noopener">scholar</a><span class="sep">·</span>
             <a href="https://www.linkedin.com/in/ajirs" target="_blank" rel="noopener">linkedin</a><span class="sep">·</span>
             <a href="https://github.com/sri-ja" target="_blank" rel="noopener">github</a><span class="sep">·</span>
             <a href="assets/Srija_Mukhopadhyay_CV.pdf" target="_blank" rel="noopener">cv</a>
           </div>
-          ${latestPostLine()}
         </div>
       </div>
       <p>Hello and welcome! Feel free to explore around or use <code>srija.help()</code> to see all the fun things you can do.</p>
