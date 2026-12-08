@@ -268,7 +268,7 @@
       `${plural(books.length, "book")} · ${allPages} pages read · ${hrs(allMinutes)}`;
     function rowHTML(b) {
       const kind = b.done ? "finished" : "reading";
-      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : b.eta ? `done by ${fmt(b.eta)}` : `${b.read}/${b.pages}`;
+      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : b.eta ? `should be done by ${fmt(b.eta)}` : `${b.read}/${b.pages}`;
       return `<div class="row" tabindex="0" data-id="${b.id}" data-kind="${kind}" style="--kind:${KIND[kind]}">
         <div class="line"><span class="special">&lt;|${kind}|&gt;</span><span class="date">${fmt(b.started)}</span>
           <span class="title">${esc(b.title)}</span><span class="by">${esc(b.author)}</span>
@@ -313,8 +313,8 @@
     // ---------- Day-by-day detail inside a row ----------
     function sayFor(b) {
       if (b.done) return `finished <b>${fmt(b.finished)}</b>, ${diff(b.started, b.finished) + 1} days after starting · ${hrs(b.minutes)} over ${b.daysRead} reading days · ${b.pph.toFixed(1)} pages an hour`;
-      if (!b.read) return b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, done by <b>${fmt(b.eta)}</b>` : `started <b>${fmt(b.started)}</b>, no pages logged yet`;
-      return b.eta ? `${b.read} of ${b.pages} pages · at my recent pace of ${b.ppd.toFixed(1)} pages a day, done by <b>${fmt(b.eta)}</b>` : "no recent reading, so no finish date yet";
+      if (!b.read) return b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, should be done by <b>${fmt(b.eta)}</b>` : `started <b>${fmt(b.started)}</b>, no pages logged yet`;
+      return b.eta ? `${b.read} of ${b.pages} pages · at my recent pace of ${b.ppd.toFixed(1)} pages a day, should be done by <b>${fmt(b.eta)}</b>` : "no recent reading, so no finish date yet";
     }
     function drawDetail(row) {
       const b = byId[row.dataset.id];
