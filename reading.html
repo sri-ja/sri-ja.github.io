@@ -51,7 +51,6 @@
     .tagline { margin: 0 0 22px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--muted); }
 
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; align-items: start; }
-    .stats { font-family: var(--mono); font-size: 12px; color: var(--soft); margin: 4px 2px 10px; }
 
     .stream { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); overflow: hidden; }
     .row { display: block; padding: 12px 16px; border-top: 1px solid var(--rule); transition: background .15s; cursor: pointer; }
@@ -131,7 +130,6 @@
 
     <div class="layout">
       <section id="books">
-        <div class="stats" id="stats"></div>
         <div class="stream" id="now"></div>
         <div class="panel">
           <div class="label">every day, past year</div>
@@ -265,8 +263,6 @@
     // ---------- One row per book: the book I am reading, then finished books by year ----------
     const KIND = { reading: "var(--reading)", finished: "var(--finished)" };
     const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-    document.getElementById("stats").textContent =
-      `${plural(books.length, "book")} · ${allPages} pages read · ${hrs(allMinutes)}`;
     function rowHTML(b) {
       const kind = b.done ? "finished" : "reading";
       const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : ""; // the book I am reading shows its finish date under the bar
