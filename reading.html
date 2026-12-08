@@ -235,7 +235,7 @@
       <div class="card"><div class="label">pace</div>
         ${kv("pages an hour", avgPPH.toFixed(1))}${kv("pages a day", avgPPD ? avgPPD.toFixed(1) : "–")}</div>
       <div class="card"><div class="label">all time</div>
-        ${kv("books finished", finished.length)}${kv("pages", allPages)}${kv("time", hrs(allMinutes))}</div>`;
+        ${kv("tracking since", fmt(firstDay, { day: "numeric", month: "short", year: "numeric" }))}${kv("books finished", finished.length)}${kv("pages", allPages)}${kv("time", hrs(allMinutes))}</div>`;
 
     // ---------- tqdm style progress line ----------
     const BLOCKS = " ▏▎▍▌▋▊▉█";
