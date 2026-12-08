@@ -154,6 +154,7 @@
     const add = (s, n) => iso(new Date(toD(s).getTime() + n * DAY));
     const diff = (a, b) => Math.round((toD(b) - toD(a)) / DAY);
     const fmt = (s, o = { day: "numeric", month: "short" }) => toD(s).toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
+    const fmtY = (s) => fmt(s, { day: "numeric", month: "short", year: "numeric" });
     const hrs = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`);
     const hms = (min) => { const s = Math.round(min * 60); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, "0")).join(":"); };
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -235,7 +236,7 @@
       <div class="card"><div class="label">pace</div>
         ${kv("pages an hour", avgPPH.toFixed(1))}${kv("pages a day", avgPPD ? avgPPD.toFixed(1) : "–")}</div>
       <div class="card"><div class="label">all time</div>
-        ${kv("tracking since", fmt(firstDay, { day: "numeric", month: "short", year: "numeric" }))}${kv("books finished", finished.length)}${kv("pages", allPages)}${kv("time", hrs(allMinutes))}</div>`;
+        ${kv("tracking since", fmtY(firstDay))}${kv("books finished", finished.length)}${kv("pages", allPages)}${kv("time", hrs(allMinutes))}</div>`;
 
     // ---------- tqdm style progress line ----------
     const BLOCKS = " ▏▎▍▌▋▊▉█";
@@ -268,7 +269,7 @@
       `${plural(books.length, "book")} · ${allPages} pages read · ${hrs(allMinutes)}`;
     function rowHTML(b) {
       const kind = b.done ? "finished" : "reading";
-      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : b.eta ? `should be done by ${fmt(b.eta)}` : `${b.read}/${b.pages}`;
+      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : b.eta ? `should be done by ${fmtY(b.eta)}` : `${b.read}/${b.pages}`;
       return `<div class="row" tabindex="0" data-id="${b.id}" data-kind="${kind}" style="--kind:${KIND[kind]}">
         <div class="line"><span class="special">&lt;|${kind}|&gt;</span><span class="date">${fmt(b.started)}</span>
           <span class="title">${esc(b.title)}</span><span class="by">${esc(b.author)}</span>
@@ -312,9 +313,9 @@
 
     // ---------- Day-by-day detail inside a row ----------
     function sayFor(b) {
-      if (b.done) return `finished <b>${fmt(b.finished)}</b>, ${diff(b.started, b.finished) + 1} days after starting · ${hrs(b.minutes)} over ${b.daysRead} reading days · ${b.pph.toFixed(1)} pages an hour`;
-      if (!b.read) return b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, should be done by <b>${fmt(b.eta)}</b>` : `started <b>${fmt(b.started)}</b>, no pages logged yet`;
-      return b.eta ? `${b.read} of ${b.pages} pages · at my recent pace of ${b.ppd.toFixed(1)} pages a day, should be done by <b>${fmt(b.eta)}</b>` : "no recent reading, so no finish date yet";
+      if (b.done) return `finished <b>${fmtY(b.finished)}</b>, ${diff(b.started, b.finished) + 1} days after starting · ${hrs(b.minutes)} over ${b.daysRead} reading days · ${b.pph.toFixed(1)} pages an hour`;
+      if (!b.read) return b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, should be done by <b>${fmtY(b.eta)}</b>` : `started <b>${fmtY(b.started)}</b>, no pages logged yet`;
+      return b.eta ? `${b.read} of ${b.pages} pages · at my recent pace of ${b.ppd.toFixed(1)} pages a day, should be done by <b>${fmtY(b.eta)}</b>` : "no recent reading, so no finish date yet";
     }
     function drawDetail(row) {
       const b = byId[row.dataset.id];
