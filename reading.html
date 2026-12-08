@@ -246,9 +246,10 @@
       const full = Math.floor(frac * width), part = Math.floor((frac * width - full) * 8);
       const fill = "█".repeat(full) + (full < width ? BLOCKS[part].trim() : "");
       const rest = "█".repeat(Math.max(0, width - fill.length));
-      const own = minutes ? (read / minutes) * 60 : 0, rate = own || avgPPH;
+      // Like tqdm: before any pages are read there is no speed yet, so speed and time left show "?".
+      const rate = minutes && read ? (read / minutes) * 60 : 0;
       const time = read >= b.pages ? hms(minutes) : `${hms(minutes)}&lt;${rate ? hms(((b.pages - read) / rate) * 60) : "?"}`;
-      return `${String(Math.floor(frac * 100)).padStart(3)}%|<span class="fill">${fill}</span><span class="rest">${rest}</span>| ${count}${narrow ? "\n     " : " "}<span class="dim">[${time}, ${own ? "" : "~"}${rate.toFixed(1)} pages/hr]</span>`;
+      return `${String(Math.floor(frac * 100)).padStart(3)}%|<span class="fill">${fill}</span><span class="rest">${rest}</span>| ${count}${narrow ? "\n     " : " "}<span class="dim">[${time}, ${rate ? rate.toFixed(1) : "?"} pages/hr]</span>`;
     }
     function cols(el) {
       const ch = parseFloat(getComputedStyle(el).fontSize) * 0.602; // JetBrains Mono advance
