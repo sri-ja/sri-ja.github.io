@@ -269,7 +269,7 @@
       `${plural(books.length, "book")} · ${allPages} pages read · ${hrs(allMinutes)}`;
     function rowHTML(b) {
       const kind = b.done ? "finished" : "reading";
-      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : b.eta ? `should be done by ${fmtY(b.eta)}` : `${b.read}/${b.pages}`;
+      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : ""; // the book I am reading shows its finish date under the bar
       return `<div class="row" tabindex="0" data-id="${b.id}" data-kind="${kind}" style="--kind:${KIND[kind]}">
         <div class="line"><span class="special">&lt;|${kind}|&gt;</span><span class="date">${fmt(b.started)}</span>
           <span class="title">${esc(b.title)}</span><span class="by">${esc(b.author)}</span>
