@@ -50,6 +50,9 @@
     .card .line { font-size: 13px; color: var(--muted); margin: 3px 0 4px; }
     .card .line b { color: var(--ink); font-weight: 500; }
     .card .note { font-family: var(--serif); font-style: italic; font-size: 15px; margin: 2px 0 4px; }
+    .card .mini { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
+    #tq-done [data-id] { cursor: pointer; }
+    #tq-done [data-id]:hover { background: #f3ede2; }
     .card svg text { font-family: Inter, sans-serif; font-size: 11px; fill: #706b62; }
 
     .heat { overflow-x: auto; padding-bottom: 6px; }
@@ -93,8 +96,9 @@
 
     <section id="finished-section">
       <h2>Finished</h2>
-      <p class="sub">Books I have read to the end, newest first, with a total for each year.</p>
+      <p class="sub">Books I have read to the end, newest first, with a total for each year. Click a book to see how I read it, day by day.</p>
       <div class="out"><div class="tq" id="tq-done"></div></div>
+      <div id="done-detail"></div>
     </section>
   </main>
 
@@ -162,6 +166,14 @@
     const monthPages = Object.entries(days).filter(([d]) => d.startsWith(month)).reduce((t, [, v]) => t + v.pages, 0);
     const monthMinutes = Object.entries(days).filter(([d]) => d.startsWith(month)).reduce((t, [, v]) => t + v.minutes, 0);
     const allPages = books.reduce((t, b) => t + b.read, 0), allMinutes = books.reduce((t, b) => t + b.minutes, 0);
+    // My average pace, used for a book with no pages logged yet:
+    // pages a day across finished books (start to finish), and pages an hour across everything.
+    const finDays = finished.reduce((t, b) => t + diff(b.started, b.finished) + 1, 0);
+    const avgPPD = finDays ? finished.reduce((t, b) => t + b.pages, 0) / finDays : 0;
+    const avgPPH = allMinutes ? (allPages / allMinutes) * 60 : 0;
+    for (const b of books) {
+      if (!b.done && b.started && !b.read && avgPPD > 0) { b.eta = add(TODAY, Math.max(0, Math.ceil(b.pages / avgPPD) - 1)); b.fromAvg = true; }
+    }
 
     // ---------- Tooltip ----------
     const tipEl = document.createElement("div");
@@ -191,11 +203,11 @@
       const full = Math.floor(frac * width), part = Math.floor((frac * width - full) * 8);
       const fill = "█".repeat(full) + (full < width ? BLOCKS[part].trim() : "");
       const rest = "█".repeat(Math.max(0, width - fill.length));
-      const rate = minutes ? (read / minutes) * 60 : 0;
+      const own = minutes ? (read / minutes) * 60 : 0, rate = own || avgPPH;
       const time = read >= b.pages ? hms(minutes) : `${hms(minutes)}&lt;${rate ? hms(((b.pages - read) / rate) * 60) : "?"}`;
       const count = `${String(read).padStart(String(b.pages).length)}/${b.pages}`;
       const head = narrow ? `${b.title}\n` : `${(b.title + ":").padEnd(pad + 1)} `;
-      return `<span data-id="${b.id}">${head}${String(Math.floor(frac * 100)).padStart(3)}%|<span class="fill">${fill}</span><span class="rest">${rest}</span>| ${count}${narrow ? "\n     " : " "}<span class="dim">[${time}, ${rate.toFixed(1)} pages/hr]</span></span>`;
+      return `<span data-id="${b.id}">${head}${String(Math.floor(frac * 100)).padStart(3)}%|<span class="fill">${fill}</span><span class="rest">${rest}</span>| ${count}${narrow ? "\n     " : " "}<span class="dim">[${time}, ${own ? "" : "~"}${rate.toFixed(1)} pages/hr]</span></span>`;
     }
     function layout(el, extra) {
       const ch = parseFloat(getComputedStyle(el).fontSize) * 0.602; // JetBrains Mono advance
@@ -210,7 +222,7 @@
     }
     function bookTip(b) {
       return `<b>${b.title}</b><br>${b.read} of ${b.pages} pages<br>${hrs(b.minutes)} over ${b.daysRead} reading day${b.daysRead === 1 ? "" : "s"}<br>${b.pph.toFixed(1)} pages an hour` +
-        (b.done ? `<br>${fmt(b.started)} to ${fmt(b.finished)}` : b.eta ? `<br>on pace to finish ${fmtY(b.eta)}` : "");
+        (b.done ? `<br>${fmt(b.started)} to ${fmt(b.finished)}<br><i>click to see each day</i>` : b.eta ? `<br>on pace to finish ${fmtY(b.eta)}` : "");
     }
     function hookHover(el) {
       el.addEventListener("mousemove", (ev) => { const s = ev.target.closest("[data-id]"); s ? tip.show(bookTip(byId[s.dataset.id]), ev) : tip.hide(); });
@@ -247,19 +259,21 @@
 
     // ---------- A card per shown book: pages over time, and where my pace lands ----------
     const cardsEl = document.getElementById("cards");
-    shown.forEach((b) => {
+    function makeCard(b) {
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `<span class="title">${b.title}</span><span class="author">${b.author}</span>
         <div class="line">${b.done
           ? `finished <b>${fmtY(b.finished)}</b>, ${diff(b.started, b.finished) + 1} days after starting · ${hrs(b.minutes)} · ${b.pph.toFixed(1)} pages an hour`
-          : !b.read ? `started <b>${fmtY(b.started)}</b>, no pages logged yet` : b.eta ? `at my recent pace of ${b.ppd.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : "no recent reading, so no finish date yet"}</div>
-        ${b.note ? `<div class="note">${b.note}</div>` : ""}<div class="chart"></div>`;
-      cardsEl.appendChild(card);
-    });
+          : !b.read ? (b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : `started <b>${fmtY(b.started)}</b>, no pages logged yet`) : b.eta ? `at my recent pace of ${b.ppd.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : "no recent reading, so no finish date yet"}</div>
+        ${b.note ? `<div class="note">${b.note}</div>` : ""}<div class="chart"></div>
+        <div class="mini">pages read each day</div><div class="daily"></div>`;
+      return card;
+    }
+    const cards = shown.map((b) => { const c = makeCard(b); cardsEl.appendChild(c); return [c, b]; });
     function drawCard(card, b) {
       const box = card.querySelector(".chart");
-      if (!b.read) { box.innerHTML = ""; return; } // nothing to plot until the first session
+      if (!b.read && !b.eta) { box.innerHTML = ""; return; } // nothing to plot or project yet
       const W = box.clientWidth, H = 180, P = { l: 34, r: 56, t: 24, b: 22 };
       // One point at the end of each day, from the start of the first day.
       const lastDay = b.done ? b.finished : TODAY;
@@ -274,7 +288,7 @@
       let svg = `<svg width="${W}" height="${H}">`;
       svg += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ebe5d8"/><text x="${P.l - 6}" y="${Y(0) + 4}" text-anchor="end">0</text>`;
       svg += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(b.pages)}" y2="${Y(b.pages)}" stroke="#25231f" stroke-dasharray="2 3" opacity=".6"/><text x="${P.l - 6}" y="${Y(b.pages) + 4}" text-anchor="end">${b.pages}</text><text x="${W - P.r + 8}" y="${Y(b.pages) + 4}">the end</text>`;
-      svg += `<text x="${P.l}" y="${H - 5}">${fmt(b.started)}</text>`;
+      if (b.done || X(last[0]) - P.l > 56) svg += `<text x="${P.l}" y="${H - 5}">${fmt(b.started)}</text>`; // skip if it would collide with "today"
       if (!b.done) svg += `<line x1="${X(last[0])}" x2="${X(last[0])}" y1="${P.t - 6}" y2="${H - P.b}" stroke="#a39a8c" stroke-dasharray="1 3"/><text x="${X(last[0])}" y="${H - 5}" text-anchor="middle">today</text>`;
       else svg += `<text x="${X(last[0])}" y="${H - 5}" text-anchor="end">${fmt(b.finished)}</text>`;
       if (b.eta) {
@@ -306,8 +320,26 @@
         tip.show(`<b>${fmt(p[2], { weekday: "short", day: "numeric", month: "short" })}</b><br>${d ? `read ${d.pages} pages in ${d.minutes} min<br>` : "no reading<br>"}up to page ${p[1]}`, ev);
       });
       hit.addEventListener("mouseleave", () => { tip.hide(); xh.setAttribute("opacity", 0); xd.setAttribute("opacity", 0); });
+
+      const dayList = Object.values(b.byDay), dbox = card.querySelector(".daily");
+      card.querySelector(".mini").style.display = dayList.length ? "" : "none";
+      if (!dayList.length) { dbox.innerHTML = ""; return; }
+      const BH = 70, base = BH - 16, maxP = Math.max(...dayList.map((d) => d.pages));
+      let bs = `<svg width="${W}" height="${BH}"><line x1="${P.l}" x2="${W - P.r}" y1="${base}" y2="${base}" stroke="#ebe5d8"/>`;
+      bs += `<text x="${P.l - 6}" y="${base + 4}" text-anchor="end">0</text><text x="${P.l - 6}" y="12" text-anchor="end">${maxP}</text>`;
+      for (const d of dayList) {
+        const x = X(d.date), slot = X(add(d.date, 1)) - x, w = Math.max(3, Math.min(26, slot - 4)), h = Math.max(2, (d.pages / maxP) * (base - 8));
+        bs += `<rect data-d="${d.date}" x="${(x + (slot - w) / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#e0457b"/>`;
+      }
+      dbox.innerHTML = bs + "</svg>";
+      dbox.onmousemove = (ev) => {
+        const d = ev.target.dataset && ev.target.dataset.d;
+        if (!d) return tip.hide();
+        tip.show(`<b>${fmt(d, { weekday: "short", day: "numeric", month: "short" })}</b><br>${b.byDay[d].pages} pages in ${b.byDay[d].minutes} min`, ev);
+      };
+      dbox.onmouseleave = tip.hide;
     }
-    const drawCards = () => [...cardsEl.children].forEach((c, i) => drawCard(c, shown[i]));
+    const drawCards = () => cards.forEach(([c, b]) => drawCard(c, b));
     drawCards();
 
     // ---------- Finished, grouped by year ----------
@@ -326,6 +358,16 @@
     }
     drawDone();
     hookHover(doneEl);
+    let detail = null;
+    doneEl.addEventListener("click", (ev) => {
+      const s = ev.target.closest("[data-id]");
+      if (!s) return;
+      const host = document.getElementById("done-detail"), b = byId[s.dataset.id], same = detail && detail[1] === b;
+      host.innerHTML = ""; detail = null;
+      if (same) return;
+      const card = makeCard(b);
+      host.appendChild(card); detail = [card, b]; drawCard(card, b);
+    });
 
     // ---------- Every day, for the past year ----------
     const RAMP = ["#fbe0ea", "#f6b3c9", "#ee80a4", "#e0457b", "#a8285a"];
@@ -370,7 +412,7 @@
       ` ${STEP * (RAMP.length - 1) + 1}+ pages`;
 
     let raf;
-    window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { drawNow(replayEnd); drawCards(); drawDone(); drawHeat(); }); });
+    window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { drawNow(replayEnd); drawCards(); drawDone(); drawHeat(); if (detail) drawCard(...detail); }); });
   })();
   </script>
 </body>
