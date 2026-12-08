@@ -14,13 +14,13 @@ window.SRIJA_NOW = [
   { id: "working", emoji: "🔬", label: "Currently working on", items: ["Why models learn to fool their LLM judges during RL"] },
   { id: "reading", emoji: "📖", label: "Currently reading", items: [
     '<a href="reading.html"><em>Independence</em></a>, Chitra Banerjee Divakaruni'
-  ] },
+  ], more: { href: "reading.html", text: "go to my library →" } },
   { id: "listening", emoji: "🎧", label: "Currently listening to", items: ['<a href="https://music.youtube.com/watch?v=-UGbOqadHb0" target="_blank" rel="noopener"><em>Ladies and Gentlemen We Are Floating in Space</em></a>, Spiritualized'] }
 ];
 
 window.nowBoxesHTML = function nowBoxesHTML(boxClass, ids) {
   return window.SRIJA_NOW.filter((item) => !ids || ids.includes(item.id)).map((item) =>
-    `<div class="${boxClass}"><div class="label"><span class="emoji">${item.emoji}</span>${item.label}</div>${item.items.map((line) => `<div class="book">${line}</div>`).join("")}</div>`).join("");
+    `<div class="${boxClass}"><div class="label"><span class="emoji">${item.emoji}</span>${item.label}</div>${item.items.map((line) => `<div class="book">${line}</div>`).join("")}${item.more ? `<div class="book more"><a href="${item.more.href}">${item.more.text}</a></div>` : ""}</div>`).join("");
 };
 
 // Older kind names map onto the current ones.
