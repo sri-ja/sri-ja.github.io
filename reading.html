@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reading | Srija Mukhopadhyay</title>
+  <title>Library | Srija Mukhopadhyay</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script src="assets/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
@@ -12,94 +13,134 @@
     :root {
       color-scheme: light;
       --bg: #fffdf8; --panel: #fbf8f1; --card: #ffffff;
-      --ink: #25231f; --muted: #706b62; --soft: #a39a8c; --rule: #ebe5d8; --empty: #f1ece1; --before: #f8f5ee;
-      --pink: #e0457b; --bar-rest: #e6dfd1;
+      --ink: #25231f; --muted: #706b62; --soft: #a39a8c; --rule: #ebe5d8; --eol: #c4b8a5;
+      --reading: #e0457b; --finished: #0f9d8a; --bar-rest: #e6dfd1;
+      --h-before: #f8f5ee; --h-empty: #f1ece1; --h1: #fbe0ea; --h2: #f6b3c9; --h3: #ee80a4; --h4: #e0457b; --h5: #a8285a;
       --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
       --serif: "Source Serif 4", Georgia, serif;
     }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #15140f; --panel: #1c1b16; --card: #24221c;
+      --ink: #ece6dc; --muted: #aaa093; --soft: #7f776b; --rule: #2f2c25; --eol: #5e574c;
+      --reading: #ec6a95; --finished: #2bb8a3; --bar-rest: #34302a;
+      --h-before: #1a1914; --h-empty: #26231d; --h1: #4a2232; --h2: #74304b; --h3: #a33f66; --h4: #d55583; --h5: #f58db0;
+    }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-variant-ligatures: none; }
+    body { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--sans); font-variant-ligatures: none; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    .shell { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 18px 0 72px; }
-    .topbar { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+    button { font-variant-ligatures: none; }
+
+    .shell { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 18px 0 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: var(--muted); }
     .topbar a { border-bottom: 1px solid var(--rule); }
     .topbar a:hover { color: var(--ink); border-bottom-color: currentColor; }
-    h1 { font-family: var(--serif); font-weight: 600; font-size: 44px; letter-spacing: -0.01em; margin: 40px 0 6px; }
-    .tagline { font-family: var(--serif); font-size: 18px; color: var(--muted); margin: 0 0 28px; }
-    h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 44px 0 4px; }
-    .sub { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+    .theme-toggle:hover { color: var(--ink); }
+    .theme-toggle .theme-icon { position: relative; display: block; width: 13px; height: 13px; border-radius: 50%; box-shadow: inset -4px -2px 0 currentColor; }
+    .theme-toggle[data-theme-state="dark"] .theme-icon {
+      width: 10px; height: 10px; background: currentColor;
+      box-shadow: 0 -7px 0 -4px currentColor, 0 7px 0 -4px currentColor, 7px 0 0 -4px currentColor, -7px 0 0 -4px currentColor,
+        5px 5px 0 -4px currentColor, -5px 5px 0 -4px currentColor, 5px -5px 0 -4px currentColor, -5px -5px 0 -4px currentColor;
+    }
 
-    .stats { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-    .stat { flex: 1 1 160px; padding: 14px 18px 14px 0; }
-    .stat + .stat { padding-left: 18px; border-left: 1px solid var(--rule); }
-    .stat .n { font-family: var(--mono); font-size: 24px; font-weight: 500; }
-    .stat .l { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    h1 { font-family: var(--mono); font-weight: 500; font-size: 30px; margin: 28px 0 4px; letter-spacing: -0.01em; }
+    h1 span { color: var(--soft); }
+    .tagline { margin: 0 0 22px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--muted); }
 
-    .out { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 16px; overflow-x: auto; }
-    .out .cap { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-bottom: 6px; }
-    .tq { font-family: var(--mono); font-size: 13.5px; line-height: 1.75; white-space: pre; cursor: default; }
-    .tq .fill { color: var(--pink); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; align-items: start; }
+    .stats { font-family: var(--mono); font-size: 12px; color: var(--soft); margin: 4px 2px 10px; }
+
+    .stream { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); overflow: hidden; }
+    .row { display: block; padding: 12px 16px; border-top: 1px solid var(--rule); transition: background .15s; cursor: pointer; }
+    .row:first-child { border-top: none; }
+    .row:hover, .row:focus-visible, .row.open { background: var(--card); outline: none; }
+    .sec { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 26px 2px 10px; font-family: var(--mono); font-size: 13px; }
+    .sec b { font-weight: 500; }
+    .sec span { font-size: 12px; color: var(--soft); }
+    .line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .special { font-family: var(--mono); font-weight: 700; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 12px; white-space: nowrap; background: var(--kind); }
+    html[data-theme="dark"] .special { color: #15140f; }
+    .date { font-family: var(--mono); font-size: 12px; color: var(--soft); white-space: nowrap; }
+    .title { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+    .by { font-family: var(--serif); font-size: 15px; color: var(--muted); }
+    .meta { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--soft); white-space: nowrap; }
+    .tq { font-family: var(--mono); font-size: 13px; line-height: 1.7; white-space: pre; color: var(--ink); margin-top: 6px; overflow: hidden; }
+    .tq .fill { color: var(--kind); }
     .tq .rest { color: var(--bar-rest); }
-    .tq .dim { color: var(--muted); }
+    .tq .dim { color: var(--soft); }
+    .open-hint { font-size: 12px; font-weight: 600; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+    .row:hover .open-hint { opacity: 1; }
+    .detail { display: none; margin-top: 10px; cursor: default; }
+    .row.open .detail { display: block; }
+    .detail .say { font-size: 13px; color: var(--muted); }
+    .detail .say b { color: var(--ink); font-weight: 500; }
+    .detail .mini { font-family: var(--mono); font-size: 11px; color: var(--soft); margin: 6px 0 0; }
+    .detail svg text { font-family: Inter, sans-serif; font-size: 11px; fill: var(--muted); }
+    .detail svg .axis { stroke: var(--rule); }
+    .detail svg .endline { stroke: var(--ink); opacity: .45; }
+    .detail svg .today { stroke: var(--soft); }
+    .detail svg .ln { stroke: var(--kind); fill: none; }
+    .detail svg .dot { fill: var(--kind); stroke: var(--card); }
+    .detail svg .ring { fill: var(--card); stroke: var(--kind); }
+    .detail svg .bar { fill: var(--kind); }
+    .detail svg .xh { stroke: var(--ink); }
 
-    .card { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); padding: 14px 16px 10px; margin-top: 16px; }
-    .card .title { font-family: var(--serif); font-weight: 600; font-size: 18px; }
-    .card .author { font-family: var(--serif); color: var(--muted); font-size: 15px; margin-left: 6px; }
-    .card .line { font-size: 13px; color: var(--muted); margin: 3px 0 4px; }
-    .card .line b { color: var(--ink); font-weight: 500; }
-    .card .note { font-family: var(--serif); font-style: italic; font-size: 15px; margin: 2px 0 4px; }
-    .card .mini { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }
-    #tq-done [data-id] { cursor: pointer; }
-    #tq-done [data-id]:hover { background: #f3ede2; }
-    .card svg text { font-family: Inter, sans-serif; font-size: 11px; fill: #706b62; }
+    .gen { padding: 12px 16px; border-top: 1px dashed var(--rule); font-family: var(--mono); font-size: 13px; color: var(--soft); }
+    .gen .ghost { border: 1px dashed var(--eol); border-radius: 4px; padding: 1px 6px; margin-right: 8px; font-size: 12px; }
+    .cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 3px; vertical-align: -2px; background: var(--soft); animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    .heat { overflow-x: auto; padding-bottom: 6px; }
+    .panel { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); padding: 12px 16px 14px; margin-top: 18px; }
+    .label { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; }
+    .heat { overflow-x: auto; padding-bottom: 4px; }
     .heat svg { display: block; }
+    .heat svg text { font-family: Inter, sans-serif; font-size: 11px; fill: var(--muted); }
     .heat rect.day:hover { stroke: var(--ink); stroke-width: 1.5; }
-    .legend { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .legend { display: flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--soft); margin-top: 8px; }
+    .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
-    .tip { position: fixed; z-index: 50; pointer-events: none; opacity: 0; transition: opacity .12s; background: var(--card); border: 1px solid var(--rule);
-      border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 6px 20px rgba(40, 30, 10, .08); max-width: 260px; }
+    .card { border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); padding: 12px 14px; margin-bottom: 12px; font-size: 13px; }
+    .kv { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 3px 0; }
+    .kv b { font-weight: 500; color: var(--ink); font-size: 13px; }
+
+    .tip { position: fixed; z-index: 50; pointer-events: none; opacity: 0; transition: opacity .12s; background: var(--card); color: var(--ink); border: 1px solid var(--rule);
+      border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 6px 20px rgba(40, 30, 10, .12); max-width: 260px; }
     .tip b { font-weight: 600; }
 
-    @media (max-width: 620px) {
-      h1 { font-size: 36px; }
-      .tq { font-size: 12px; }
-      .stats { display: grid; grid-template-columns: 1fr 1fr; }
-      .stat, .stat + .stat { padding: 12px 0; border-left: 0; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { h1 { font-size: 24px; margin-top: 30px; } .meta { margin-left: 0; } .tq { font-size: 11.5px; } }
+    @media (hover: none) { .open-hint { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } * { transition: none !important; } }
   </style>
 </head>
 <body>
   <main class="shell">
-    <header class="topbar"><a href="index.html">&larr; back to notebook</a></header>
+    <header class="topbar">
+      <a href="index.html">&larr; back to notebook</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </header>
 
-    <h1>Reading</h1>
-    <p class="tagline">What I am reading, how far along I am, and every day I read.</p>
+    <h1>srija.library<span>.tqdm()</span></h1>
+    <p class="tagline">what I am reading, how far along I am, and every day I read.</p>
 
-    <div class="stats" id="stats"></div>
-
-    <h2 id="now-title">Now reading</h2>
-    <p class="sub" id="now-sub"></p>
-    <div class="out"><div class="cap" id="cap-now"></div><div class="tq" id="tq-now"></div></div>
-    <div id="cards"></div>
-
-    <h2>Every day</h2>
-    <p class="sub">One square per day for the past year, darker when I read more pages. Hover a day to see what I read.</p>
-    <div class="heat" id="heat"></div>
-    <div class="legend" id="legend"></div>
-
-    <section id="finished-section">
-      <h2>Finished</h2>
-      <p class="sub">Books I have read to the end, newest first, with a total for each year. Click a book to see how I read it, day by day.</p>
-      <div class="out"><div class="tq" id="tq-done"></div></div>
-      <div id="done-detail"></div>
-    </section>
+    <div class="layout">
+      <section id="books">
+        <div class="stats" id="stats"></div>
+        <div class="stream" id="now"></div>
+        <div class="panel">
+          <div class="label">every day, past year</div>
+          <div class="heat" id="heat"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div id="done"></div>
+      </section>
+      <aside id="aside"></aside>
+    </div>
   </main>
 
   <script src="assets/reading-log.js"></script>
@@ -115,6 +156,7 @@
     const fmtY = (s) => fmt(s, { day: "numeric", month: "short", year: "numeric" });
     const hrs = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`);
     const hms = (min) => { const s = Math.round(min * 60); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, "0")).join(":"); };
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const now = new Date();
     const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -144,18 +186,15 @@
       const eta = !finished && ppd > 0 ? add(TODAY, Math.max(0, Math.ceil((b.pages - at) / ppd) - 1)) : null;
       return { ...b, sessions: ss, byDay, read: at, minutes, started, finished, done: !!finished, ppd, eta,
         daysRead: Object.keys(byDay).length, pph: minutes ? (at / minutes) * 60 : 0 };
-    });
+    }).filter((b) => b.started);
     const byId = Object.fromEntries(books.map((b) => [b.id, b]));
-    const current = books.filter((b) => b.started && !b.done).sort((a, b) => ((a.sessions.at(-1)?.date || a.started) < (b.sessions.at(-1)?.date || b.started) ? 1 : -1));
+    const current = books.filter((b) => !b.done).sort((a, b) => ((a.sessions.at(-1)?.date || a.started) < (b.sessions.at(-1)?.date || b.started) ? 1 : -1));
     const finished = books.filter((b) => b.done).sort((a, b) => (a.finished < b.finished ? 1 : -1));
 
     const days = {};
-    for (const s of sessions) {
-      const d = (days[s.date] = days[s.date] || { pages: 0, minutes: 0, books: {} });
-      const p = byId[s.book].sessions.find((x) => x === s) || byId[s.book].sessions.find((x) => x.date === s.date && x.page === s.page);
-      d.pages += p.pages; d.minutes += s.minutes;
-      const e = (d.books[s.book] = d.books[s.book] || { pages: 0, minutes: 0 });
-      e.pages += p.pages; e.minutes += s.minutes;
+    for (const b of books) for (const d of Object.values(b.byDay)) {
+      const v = (days[d.date] = days[d.date] || { pages: 0, minutes: 0, books: {} });
+      v.pages += d.pages; v.minutes += d.minutes; v.books[b.id] = { pages: d.pages, minutes: d.minutes };
     }
     const firstDay = sessions.length ? sessions[0].date : TODAY;
     let streak = 0;
@@ -163,17 +202,15 @@
     let best = 0, run = 0;
     for (let d = firstDay; d <= TODAY; d = add(d, 1)) { run = days[d] ? run + 1 : 0; best = Math.max(best, run); }
     const month = TODAY.slice(0, 7);
-    const monthPages = Object.entries(days).filter(([d]) => d.startsWith(month)).reduce((t, [, v]) => t + v.pages, 0);
-    const monthMinutes = Object.entries(days).filter(([d]) => d.startsWith(month)).reduce((t, [, v]) => t + v.minutes, 0);
+    const monthDays = Object.entries(days).filter(([d]) => d.startsWith(month));
+    const monthPages = monthDays.reduce((t, [, v]) => t + v.pages, 0), monthMinutes = monthDays.reduce((t, [, v]) => t + v.minutes, 0);
     const allPages = books.reduce((t, b) => t + b.read, 0), allMinutes = books.reduce((t, b) => t + b.minutes, 0);
     // My average pace, used for a book with no pages logged yet:
     // pages a day across finished books (start to finish), and pages an hour across everything.
     const finDays = finished.reduce((t, b) => t + diff(b.started, b.finished) + 1, 0);
     const avgPPD = finDays ? finished.reduce((t, b) => t + b.pages, 0) / finDays : 0;
     const avgPPH = allMinutes ? (allPages / allMinutes) * 60 : 0;
-    for (const b of books) {
-      if (!b.done && b.started && !b.read && avgPPD > 0) { b.eta = add(TODAY, Math.max(0, Math.ceil(b.pages / avgPPD) - 1)); b.fromAvg = true; }
-    }
+    for (const b of current) if (!b.read && avgPPD > 0) { b.eta = add(TODAY, Math.max(0, Math.ceil(b.pages / avgPPD) - 1)); b.fromAvg = true; }
 
     // ---------- Tooltip ----------
     const tipEl = document.createElement("div");
@@ -188,94 +225,103 @@
       hide() { tipEl.style.opacity = 0; },
     };
 
-    // ---------- Summary row ----------
-    document.getElementById("stats").innerHTML = [
-      [monthPages, "pages read this month"],
-      [hrs(monthMinutes), "spent reading this month"],
-      [`${streak} day${streak === 1 ? "" : "s"}`, `reading streak, best ${best}`],
-      [allMinutes ? (allPages / allMinutes * 60).toFixed(1) : "0", "pages an hour, on average"],
-    ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+    // ---------- Side column ----------
+    const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+    document.getElementById("aside").innerHTML = `
+      <div class="card"><div class="label">this month</div>
+        ${kv("pages", monthPages)}${kv("time", hrs(monthMinutes))}${kv("days read", monthDays.length)}</div>
+      <div class="card"><div class="label">streak</div>
+        ${kv("now", `${streak} day${streak === 1 ? "" : "s"}`)}${kv("best", `${best} day${best === 1 ? "" : "s"}`)}</div>
+      <div class="card"><div class="label">pace</div>
+        ${kv("pages an hour", avgPPH.toFixed(1))}${kv("pages a day", avgPPD ? avgPPD.toFixed(1) : "–")}</div>
+      <div class="card"><div class="label">all time</div>
+        ${kv("books finished", finished.length)}${kv("pages", allPages)}${kv("time", hrs(allMinutes))}</div>`;
 
-    // ---------- tqdm style progress lines ----------
+    // ---------- tqdm style progress line ----------
     const BLOCKS = " ▏▎▍▌▋▊▉█";
-    function tqLine(b, read, minutes, pad, width, narrow) {
+    function tqLine(b, read, minutes, cols) {
+      const count = `${read}/${b.pages}`;
+      const narrow = cols < 68; // too narrow for bar and [time, rate] on one line
+      const width = Math.min(46, Math.max(8, narrow ? cols - count.length - 8 : cols - 52));
       const frac = Math.min(1, read / b.pages);
       const full = Math.floor(frac * width), part = Math.floor((frac * width - full) * 8);
       const fill = "█".repeat(full) + (full < width ? BLOCKS[part].trim() : "");
       const rest = "█".repeat(Math.max(0, width - fill.length));
       const own = minutes ? (read / minutes) * 60 : 0, rate = own || avgPPH;
       const time = read >= b.pages ? hms(minutes) : `${hms(minutes)}&lt;${rate ? hms(((b.pages - read) / rate) * 60) : "?"}`;
-      const count = `${String(read).padStart(String(b.pages).length)}/${b.pages}`;
-      const head = narrow ? `${b.title}\n` : `${(b.title + ":").padEnd(pad + 1)} `;
-      return `<span data-id="${b.id}">${head}${String(Math.floor(frac * 100)).padStart(3)}%|<span class="fill">${fill}</span><span class="rest">${rest}</span>| ${count}${narrow ? "\n     " : " "}<span class="dim">[${time}, ${own ? "" : "~"}${rate.toFixed(1)} pages/hr]</span></span>`;
+      return `${String(Math.floor(frac * 100)).padStart(3)}%|<span class="fill">${fill}</span><span class="rest">${rest}</span>| ${count}${narrow ? "\n     " : " "}<span class="dim">[${time}, ${own ? "" : "~"}${rate.toFixed(1)} pages/hr]</span>`;
     }
-    function layout(el, extra) {
+    function cols(el) {
       const ch = parseFloat(getComputedStyle(el).fontSize) * 0.602; // JetBrains Mono advance
-      const cols = Math.floor(el.clientWidth / ch);
-      const narrow = cols - extra - 46 < 12;
-      return { narrow, width: Math.max(8, Math.min(40, narrow ? cols - 19 : cols - extra - 47)) };
+      return Math.floor(el.clientWidth / ch);
     }
     function stateAt(b, date) {
       let read = 0, minutes = 0;
       for (const s of b.sessions) { if (s.date > date) break; read = s.cum; minutes += s.minutes; }
       return { read, minutes };
     }
-    function bookTip(b) {
-      return `<b>${b.title}</b><br>${b.read} of ${b.pages} pages<br>${hrs(b.minutes)} over ${b.daysRead} reading day${b.daysRead === 1 ? "" : "s"}<br>${b.pph.toFixed(1)} pages an hour` +
-        (b.done ? `<br>${fmt(b.started)} to ${fmt(b.finished)}<br><i>click to see each day</i>` : b.eta ? `<br>on pace to finish ${fmtY(b.eta)}` : "");
-    }
-    function hookHover(el) {
-      el.addEventListener("mousemove", (ev) => { const s = ev.target.closest("[data-id]"); s ? tip.show(bookTip(byId[s.dataset.id]), ev) : tip.hide(); });
-      el.addEventListener("mouseleave", tip.hide);
-    }
 
-    // Now reading. When nothing is in progress, show the book I just finished.
-    const shown = current.length ? current : finished.slice(0, 1);
-    const nowEl = document.getElementById("tq-now"), cap = document.getElementById("cap-now");
-    if (!current.length) {
-      document.getElementById("now-title").textContent = shown.length ? "Just finished" : "Now reading";
+    // ---------- One row per book: the book I am reading, then finished books by year ----------
+    const KIND = { reading: "var(--reading)", finished: "var(--finished)" };
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    document.getElementById("stats").textContent =
+      `${plural(books.length, "book")} · ${allPages} pages read · ${hrs(allMinutes)}`;
+    function rowHTML(b) {
+      const kind = b.done ? "finished" : "reading";
+      const meta = b.done ? `${fmt(b.started)} → ${fmt(b.finished)}` : b.eta ? `done by ${fmt(b.eta)}` : `${b.read}/${b.pages}`;
+      return `<div class="row" tabindex="0" data-id="${b.id}" data-kind="${kind}" style="--kind:${KIND[kind]}">
+        <div class="line"><span class="special">&lt;|${kind}|&gt;</span><span class="date">${fmt(b.started)}</span>
+          <span class="title">${esc(b.title)}</span><span class="by">${esc(b.author)}</span>
+          <span class="meta">${meta}</span><span class="open-hint">each day ↓</span></div>
+        <div class="tq"></div>
+        <div class="detail"><div class="say"></div><div class="chart"></div><div class="mini">pages read each day</div><div class="daily"></div></div>
+      </div>`;
     }
-    document.getElementById("now-sub").textContent = current.length
-      ? "Pages read, time spent so far, time left at my pace, and pages an hour. The bar replays my reading from the first day."
-      : "Nothing in progress right now. This is the last book I finished, replayed from the first day.";
-    const padNow = Math.max(0, ...shown.map((b) => b.title.length));
-    const replayEnd = current.length ? TODAY : shown.length ? shown[0].finished : TODAY;
-    const replayStart = shown.reduce((m, b) => (b.started < m ? b.started : m), replayEnd);
-    const dates = [];
-    for (let d = replayStart; d <= replayEnd; d = add(d, 1)) dates.push(d);
-    function drawNow(date) {
-      if (!shown.length) { nowEl.textContent = ""; cap.textContent = "# nothing logged yet"; return; }
-      const L = layout(nowEl, padNow);
-      nowEl.innerHTML = shown.map((b) => { const s = stateAt(b, date); return tqLine(b, s.read, s.minutes, padNow, L.width, L.narrow); }).join(L.narrow ? "\n\n" : "\n");
-      cap.textContent = date !== replayEnd ? `# replaying ${fmt(date)}` : current.length ? `# as of ${fmtY(TODAY)}` : `# finished ${fmtY(replayEnd)}`;
+    document.getElementById("now").innerHTML = current.map(rowHTML).join("") + `<div class="gen"><span class="ghost">&lt;|...|&gt;</span>${current.length
+      ? `reading page ${Math.min(current[0].read + 1, current[0].pages)} of ${current[0].pages}` : "picking the next book"}<span class="cursor"></span></div>`;
+    const years = [...new Set(finished.map((b) => b.finished.slice(0, 4)))];
+    document.getElementById("done").innerHTML = years.map((y) => {
+      const bs = finished.filter((b) => b.finished.startsWith(y));
+      const pages = bs.reduce((t, b) => t + b.pages, 0), minutes = bs.reduce((t, b) => t + b.minutes, 0);
+      return `<div class="sec"><b>finished in ${y}</b><span>${plural(bs.length, "book")} · ${pages} pages · ${hrs(minutes)}</span></div>
+        <div class="stream">${bs.map(rowHTML).join("")}</div>`;
+    }).join("");
+
+    const stream = document.getElementById("books");
+    const rows = [...stream.querySelectorAll(".row")];
+    function drawBars(dateFor) {
+      rows.forEach((r) => {
+        const b = byId[r.dataset.id], el = r.querySelector(".tq");
+        const s = dateFor ? stateAt(b, dateFor(b)) : { read: b.read, minutes: b.minutes };
+        el.innerHTML = tqLine(b, s.read, s.minutes, cols(el));
+      });
     }
-    if (reduce || dates.length < 2) drawNow(replayEnd);
+    // The current book's bar replays my reading of it, day by day.
+    if (reduce || !current.length) drawBars();
     else {
-      const t0 = performance.now(), dur = Math.min(2600, 500 + dates.length * 180);
-      const tick = (t) => { const k = Math.min(1, (t - t0) / dur); drawNow(dates[Math.round((1 - Math.pow(1 - k, 2)) * (dates.length - 1))]); if (k < 1) requestAnimationFrame(tick); };
+      const b0 = current[0], dates = [];
+      for (let d = b0.started; d <= TODAY; d = add(d, 1)) dates.push(d);
+      const t0 = performance.now(), dur = Math.min(2400, 500 + dates.length * 160);
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur), d = dates[Math.round((1 - Math.pow(1 - k, 2)) * (dates.length - 1))];
+        drawBars((b) => (b === b0 ? d : TODAY));
+        if (k < 1) requestAnimationFrame(tick);
+      };
       requestAnimationFrame(tick);
     }
-    hookHover(nowEl);
 
-    // ---------- A card per shown book: pages over time, and where my pace lands ----------
-    const cardsEl = document.getElementById("cards");
-    function makeCard(b) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `<span class="title">${b.title}</span><span class="author">${b.author}</span>
-        <div class="line">${b.done
-          ? `finished <b>${fmtY(b.finished)}</b>, ${diff(b.started, b.finished) + 1} days after starting · ${hrs(b.minutes)} · ${b.pph.toFixed(1)} pages an hour`
-          : !b.read ? (b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : `started <b>${fmtY(b.started)}</b>, no pages logged yet`) : b.eta ? `at my recent pace of ${b.ppd.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : "no recent reading, so no finish date yet"}</div>
-        ${b.note ? `<div class="note">${b.note}</div>` : ""}<div class="chart"></div>
-        <div class="mini">pages read each day</div><div class="daily"></div>`;
-      return card;
+    // ---------- Day-by-day detail inside a row ----------
+    function sayFor(b) {
+      if (b.done) return `finished <b>${fmtY(b.finished)}</b>, ${diff(b.started, b.finished) + 1} days after starting · ${hrs(b.minutes)} over ${b.daysRead} reading days · ${b.pph.toFixed(1)} pages an hour`;
+      if (!b.read) return b.eta ? `just started · at my average pace of ${avgPPD.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : `started <b>${fmtY(b.started)}</b>, no pages logged yet`;
+      return b.eta ? `${b.read} of ${b.pages} pages · at my recent pace of ${b.ppd.toFixed(1)} pages a day, done by <b>${fmtY(b.eta)}</b>` : "no recent reading, so no finish date yet";
     }
-    const cards = shown.map((b) => { const c = makeCard(b); cardsEl.appendChild(c); return [c, b]; });
-    function drawCard(card, b) {
-      const box = card.querySelector(".chart");
-      if (!b.read && !b.eta) { box.innerHTML = ""; return; } // nothing to plot or project yet
-      const W = box.clientWidth, H = 180, P = { l: 34, r: 56, t: 24, b: 22 };
-      // One point at the end of each day, from the start of the first day.
+    function drawDetail(row) {
+      const b = byId[row.dataset.id];
+      row.querySelector(".say").innerHTML = sayFor(b);
+      const box = row.querySelector(".chart"), dbox = row.querySelector(".daily"), mini = row.querySelector(".mini");
+      if (!b.read && !b.eta) { box.innerHTML = dbox.innerHTML = ""; mini.style.display = "none"; return; }
+      const W = box.clientWidth, H = 170, P = { l: 34, r: 56, t: 24, b: 22 };
       const lastDay = b.done ? b.finished : TODAY;
       const pts = [[b.started, 0, null]];
       let cum = 0;
@@ -286,31 +332,31 @@
       const Y = (p) => H - P.b - (p / b.pages) * (H - P.t - P.b);
       const last = pts[pts.length - 1];
       let svg = `<svg width="${W}" height="${H}">`;
-      svg += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#ebe5d8"/><text x="${P.l - 6}" y="${Y(0) + 4}" text-anchor="end">0</text>`;
-      svg += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(b.pages)}" y2="${Y(b.pages)}" stroke="#25231f" stroke-dasharray="2 3" opacity=".6"/><text x="${P.l - 6}" y="${Y(b.pages) + 4}" text-anchor="end">${b.pages}</text><text x="${W - P.r + 8}" y="${Y(b.pages) + 4}">the end</text>`;
-      if (b.done || X(last[0]) - P.l > 56) svg += `<text x="${P.l}" y="${H - 5}">${fmt(b.started)}</text>`; // skip if it would collide with "today"
-      if (!b.done) svg += `<line x1="${X(last[0])}" x2="${X(last[0])}" y1="${P.t - 6}" y2="${H - P.b}" stroke="#a39a8c" stroke-dasharray="1 3"/><text x="${X(last[0])}" y="${H - 5}" text-anchor="middle">today</text>`;
+      svg += `<line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}"/><text x="${P.l - 6}" y="${Y(0) + 4}" text-anchor="end">0</text>`;
+      svg += `<line class="endline" x1="${P.l}" x2="${W - P.r}" y1="${Y(b.pages)}" y2="${Y(b.pages)}" stroke-dasharray="2 3"/><text x="${P.l - 6}" y="${Y(b.pages) + 4}" text-anchor="end">${b.pages}</text><text x="${W - P.r + 8}" y="${Y(b.pages) + 4}">the end</text>`;
+      if (b.done || X(last[0]) - P.l > 56) svg += `<text x="${P.l}" y="${H - 5}">${fmt(b.started)}</text>`;
+      if (!b.done) svg += `<line class="today" x1="${X(last[0])}" x2="${X(last[0])}" y1="${P.t - 6}" y2="${H - P.b}" stroke-dasharray="1 3"/><text x="${X(last[0])}" y="${H - 5}" text-anchor="middle">today</text>`;
       else svg += `<text x="${X(last[0])}" y="${H - 5}" text-anchor="end">${fmt(b.finished)}</text>`;
       if (b.eta) {
-        svg += `<path class="dash" d="M${X(last[0])},${Y(last[1])}L${X(endX)},${Y(b.pages)}" stroke="#e0457b" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".75"/>`;
+        svg += `<path class="ln dash" d="M${X(last[0])},${Y(last[1])}L${X(endX)},${Y(b.pages)}" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>`;
         svg += `<text x="${X(endX) - 8}" y="${Y(b.pages) - 9}" text-anchor="end">${fmt(b.eta)}</text>`;
       }
-      svg += `<path class="line" d="${pts.map(([d, p], i) => `${i ? "L" : "M"}${X(d).toFixed(1)},${Y(p).toFixed(1)}`).join("")}" stroke="#e0457b" stroke-width="2" fill="none" stroke-linejoin="round"/>`;
-      svg += `<circle cx="${X(endX)}" cy="${Y(b.pages)}" r="4" fill="${b.done ? "#e0457b" : "#fffdf8"}" stroke="#e0457b" stroke-width="2"/>`;
-      svg += `<line class="xh" y1="${P.t}" y2="${H - P.b}" stroke="#25231f" opacity="0"/><circle class="xd" r="4" fill="#e0457b" stroke="#fffdf8" stroke-width="2" opacity="0"/>`;
+      svg += `<path class="ln line" d="${pts.map(([d, p], i) => `${i ? "L" : "M"}${X(d).toFixed(1)},${Y(p).toFixed(1)}`).join("")}" stroke-width="2" stroke-linejoin="round"/>`;
+      svg += `<circle class="${b.done ? "dot" : "ring"}" cx="${X(endX)}" cy="${Y(b.pages)}" r="4" stroke-width="2"/>`;
+      svg += `<line class="xh" y1="${P.t}" y2="${H - P.b}" opacity="0"/><circle class="dot xd" r="4" stroke-width="2" opacity="0"/>`;
       svg += `<rect class="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg>`;
       box.innerHTML = svg;
-      if (!reduce) {
+      if (!reduce && !row.dataset.drawn) {
         const line = box.querySelector(".line"), len = line.getTotalLength(), dash = box.querySelector(".dash");
         line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
         if (dash) dash.style.opacity = 0;
         line.getBoundingClientRect();
-        line.style.transition = "stroke-dashoffset 2.2s cubic-bezier(.3,.6,.4,1)"; line.style.strokeDashoffset = 0;
-        if (dash) { dash.style.transition = "opacity .6s 2s"; dash.style.opacity = .75; }
+        line.style.transition = "stroke-dashoffset 1.8s cubic-bezier(.3,.6,.4,1)"; line.style.strokeDashoffset = 0;
+        if (dash) { dash.style.transition = "opacity .5s 1.6s"; dash.style.opacity = .75; }
       }
-      const hit = box.querySelector(".hit"), xh = box.querySelector(".xh"), xd = box.querySelector(".xd");
-      const dayPts = pts.slice(1);
-      hit.addEventListener("mousemove", (ev) => {
+      row.dataset.drawn = 1;
+      const hit = box.querySelector(".hit"), xh = box.querySelector(".xh"), xd = box.querySelector(".xd"), dayPts = pts.slice(1);
+      hit.onmousemove = (ev) => {
         const mx = ev.clientX - hit.getBoundingClientRect().left + P.l;
         let p = dayPts[0];
         for (const q of dayPts) if (Math.abs(X(q[0]) - mx) < Math.abs(X(p[0]) - mx)) p = q;
@@ -318,18 +364,18 @@
         xd.setAttribute("cx", X(p[0])); xd.setAttribute("cy", Y(p[1])); xd.setAttribute("opacity", 1);
         const d = b.byDay[p[2]];
         tip.show(`<b>${fmt(p[2], { weekday: "short", day: "numeric", month: "short" })}</b><br>${d ? `read ${d.pages} pages in ${d.minutes} min<br>` : "no reading<br>"}up to page ${p[1]}`, ev);
-      });
-      hit.addEventListener("mouseleave", () => { tip.hide(); xh.setAttribute("opacity", 0); xd.setAttribute("opacity", 0); });
+      };
+      hit.onmouseleave = () => { tip.hide(); xh.setAttribute("opacity", 0); xd.setAttribute("opacity", 0); };
 
-      const dayList = Object.values(b.byDay), dbox = card.querySelector(".daily");
-      card.querySelector(".mini").style.display = dayList.length ? "" : "none";
+      const dayList = Object.values(b.byDay);
+      mini.style.display = dayList.length ? "" : "none";
       if (!dayList.length) { dbox.innerHTML = ""; return; }
       const BH = 70, base = BH - 16, maxP = Math.max(...dayList.map((d) => d.pages));
-      let bs = `<svg width="${W}" height="${BH}"><line x1="${P.l}" x2="${W - P.r}" y1="${base}" y2="${base}" stroke="#ebe5d8"/>`;
+      let bs = `<svg width="${W}" height="${BH}"><line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${base}" y2="${base}"/>`;
       bs += `<text x="${P.l - 6}" y="${base + 4}" text-anchor="end">0</text><text x="${P.l - 6}" y="12" text-anchor="end">${maxP}</text>`;
       for (const d of dayList) {
         const x = X(d.date), slot = X(add(d.date, 1)) - x, w = Math.max(3, Math.min(26, slot - 4)), h = Math.max(2, (d.pages / maxP) * (base - 8));
-        bs += `<rect data-d="${d.date}" x="${(x + (slot - w) / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#e0457b"/>`;
+        bs += `<rect class="bar" data-d="${d.date}" x="${(x + (slot - w) / 2).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2"/>`;
       }
       dbox.innerHTML = bs + "</svg>";
       dbox.onmousemove = (ev) => {
@@ -339,49 +385,27 @@
       };
       dbox.onmouseleave = tip.hide;
     }
-    const drawCards = () => cards.forEach(([c, b]) => drawCard(c, b));
-    drawCards();
-
-    // ---------- Finished, grouped by year ----------
-    const doneEl = document.getElementById("tq-done");
-    const padDone = Math.max(0, ...finished.map((b) => b.title.length));
-    function drawDone() {
-      if (!finished.length) { document.getElementById("finished-section").style.display = "none"; return; }
-      const L = layout(doneEl, padDone + 18);
-      const years = [...new Set(finished.map((b) => b.finished.slice(0, 4)))];
-      doneEl.innerHTML = years.map((y) => {
-        const bs = finished.filter((b) => b.finished.startsWith(y));
-        const head = `<span class="dim"># ${y}: ${bs.length} book${bs.length === 1 ? "" : "s"}, ${bs.reduce((t, b) => t + b.pages, 0)} pages, ${hrs(bs.reduce((t, b) => t + b.minutes, 0))}</span>`;
-        return head + "\n" + bs.map((b) => tqLine(b, b.read, b.minutes, padDone, L.width, L.narrow) +
-          `<span class="dim">${L.narrow ? "\n" : "  "}${fmt(b.started)} → ${fmt(b.finished)}</span>`).join(L.narrow ? "\n\n" : "\n");
-      }).join("\n\n");
+    function toggle(row) {
+      row.classList.toggle("open");
+      row.querySelector(".open-hint").textContent = row.classList.contains("open") ? "close ↑" : "each day ↓";
+      if (row.classList.contains("open")) drawDetail(row);
     }
-    drawDone();
-    hookHover(doneEl);
-    let detail = null;
-    doneEl.addEventListener("click", (ev) => {
-      const s = ev.target.closest("[data-id]");
-      if (!s) return;
-      const host = document.getElementById("done-detail"), b = byId[s.dataset.id], same = detail && detail[1] === b;
-      host.innerHTML = ""; detail = null;
-      if (same) return;
-      const card = makeCard(b);
-      host.appendChild(card); detail = [card, b]; drawCard(card, b);
-    });
+    stream.addEventListener("click", (ev) => { const r = ev.target.closest(".row"); if (r && !ev.target.closest(".detail")) toggle(r); });
+    stream.addEventListener("keydown", (ev) => { const r = ev.target.closest(".row"); if (r && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toggle(r); } });
+    if (current.length) toggle(rows[0]); // the book I am reading starts open
 
     // ---------- Every day, for the past year ----------
-    const RAMP = ["#fbe0ea", "#f6b3c9", "#ee80a4", "#e0457b", "#a8285a"];
+    const SHADES = ["var(--h1)", "var(--h2)", "var(--h3)", "var(--h4)", "var(--h5)"];
     const STEP = 15;
-    const shade = (p) => RAMP[Math.min(RAMP.length - 1, Math.floor((p - 1) / STEP))];
+    const shade = (p) => SHADES[Math.min(SHADES.length - 1, Math.floor((p - 1) / STEP))];
+    const heatEl = document.getElementById("heat");
     function drawHeat() {
-      const el = document.getElementById("heat");
       const endWeekday = (toD(TODAY).getUTCDay() + 6) % 7;
       const start = add(TODAY, -(52 * 7 + endWeekday));
-      const gap = 3, top = 18, left = 34;
-      const weeks = 53;
-      const cell = Math.max(11, Math.min(18, Math.floor((el.clientWidth - left - 8) / weeks) - gap));
+      const gap = 3, top = 18, left = 30, weeks = 53;
+      const cell = Math.max(10, Math.min(16, Math.floor(((heatEl.clientWidth - left - 4) / weeks - gap) * 2) / 2));
       const W = left + weeks * (cell + gap), H = top + 7 * (cell + gap);
-      let svg = `<svg width="${W}" height="${H}" font-family="Inter" font-size="11" fill="#706b62">`;
+      let svg = `<svg width="${W}" height="${H}">`;
       ["Mon", "", "Wed", "", "Fri", "", ""].forEach((d, i) => d && (svg += `<text x="0" y="${top + i * (cell + gap) + cell / 2 + 4}">${d}</text>`));
       let lastMonth = "", i = 0;
       for (let d = start; d <= TODAY; d = add(d, 1), i++) {
@@ -390,29 +414,28 @@
         const mo = fmt(d, { month: "short" });
         if (row === 0 && mo !== lastMonth) { if (col < weeks - 2) svg += `<text x="${x}" y="11">${mo}</text>`; lastMonth = mo; }
         const v = days[d];
-        const fill = d < firstDay ? "var(--before)" : v ? shade(v.pages) : "var(--empty)";
-        svg += `<rect class="day" data-d="${d}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"${d === TODAY ? ' stroke="#25231f"' : ""}/>`;
+        const fill = d < firstDay ? "var(--h-before)" : v ? shade(v.pages) : "var(--h-empty)";
+        svg += `<rect class="day" data-d="${d}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" style="fill:${fill}"${d === TODAY ? ' stroke="currentColor"' : ""}/>`;
       }
-      el.innerHTML = svg + "</svg>";
-      el.scrollLeft = el.scrollWidth;
+      heatEl.innerHTML = svg + "</svg>";
+      heatEl.scrollLeft = heatEl.scrollWidth;
     }
-    const heatEl = document.getElementById("heat");
     heatEl.addEventListener("mousemove", (ev) => {
       const d = ev.target.dataset && ev.target.dataset.d;
       if (!d) return tip.hide();
       const v = days[d];
       const body = d < firstDay ? "before I started this log"
-        : v ? Object.entries(v.books).map(([id, e]) => `${byId[id].title}: ${e.pages} pages, ${e.minutes} min`).join("<br>") : "no reading";
+        : v ? Object.entries(v.books).map(([id, e]) => `${esc(byId[id].title)}: ${e.pages} pages, ${e.minutes} min`).join("<br>") : "no reading";
       tip.show(`<b>${fmt(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</b><br>${body}`, ev);
     });
     heatEl.addEventListener("mouseleave", tip.hide);
     drawHeat();
-    document.getElementById("legend").innerHTML = `no reading <i style="background:var(--empty)"></i>` +
-      RAMP.map((c, i) => `<i title="${i * STEP + 1}${i === RAMP.length - 1 ? "+" : "–" + (i + 1) * STEP} pages" style="background:${c}"></i>`).join("") +
-      ` ${STEP * (RAMP.length - 1) + 1}+ pages`;
+    document.getElementById("legend").innerHTML = `none <i style="background:var(--h-empty)"></i>` +
+      SHADES.map((c, i) => `<i title="${i * STEP + 1}${i === SHADES.length - 1 ? "+" : "–" + (i + 1) * STEP} pages" style="background:${c}"></i>`).join("") +
+      ` ${STEP * (SHADES.length - 1) + 1}+ pages`;
 
     let raf;
-    window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { drawNow(replayEnd); drawCards(); drawDone(); drawHeat(); if (detail) drawCard(...detail); }); });
+    window.addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { drawBars(); drawHeat(); rows.filter((r) => r.classList.contains("open")).forEach(drawDetail); }); });
   })();
   </script>
 </body>
